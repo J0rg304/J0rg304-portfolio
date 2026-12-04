@@ -284,8 +284,8 @@ export const UI_COPY = {
   cvModal: {
     title: { es: 'Currículum Vitae (PDF)', en: 'Curriculum Vitae (PDF)' },
     note: {
-      es: 'Documento PDF base del repositorio. La experiencia actual en Minsait (BBVA) está actualizada directamente en este portfolio.',
-      en: 'Base PDF document from the repository. Current Minsait (BBVA) experience is fully updated on this portfolio.',
+      es: 'Currículum actualizado en formato PDF, disponible para visualizar o descargar.',
+      en: 'Updated résumé in PDF format, available to view or download.',
     },
     close: { es: 'Cerrar vista previa', en: 'Close preview' },
     download: { es: 'Descargar PDF', en: 'Download PDF' },

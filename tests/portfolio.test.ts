@@ -57,7 +57,7 @@ describe('Portfolio data integrity', () => {
 
     const publicDir = path.resolve(process.cwd(), 'public');
     assert.ok(fs.existsSync(path.join(publicDir, SITE_CONFIG.cvPath.replace(/^\//, ''))));
-    assert.ok(fs.existsSync(path.join(publicDir, 'George.png')));
+    assert.ok(fs.existsSync(path.join(publicDir, 'profile.jpg')));
     assert.ok(fs.existsSync(path.join(publicDir, 'favicon.svg')));
 
     for (const project of PERSONAL_PROJECTS) {
