@@ -20,9 +20,15 @@ describe('Production build output (dist/)', () => {
 
     assert.match(html, /<meta name="description" content="[^"]+"/);
     assert.match(html, /<meta property="og:title" content="[^"]+"/);
-    assert.match(html, /<meta property="og:image" content="[^"]*og-image\.png"/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+og-image\.png"/);
     assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
     assert.match(html, /<script type="application\/ld\+json">/);
+
+    const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+    assert.match(robots, /Sitemap: https:\/\/.+sitemap\.xml/);
+
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+    assert.match(sitemap, /<loc>https:\/\/[^<]+<\/loc>/);
 
     const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/gi) ?? [];
     assert.ok(blankLinks.length > 0, 'Expected external links');

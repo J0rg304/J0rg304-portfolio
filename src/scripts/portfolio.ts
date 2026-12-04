@@ -1,5 +1,5 @@
 import type { Locale } from '../data/portfolio';
-import { SITE_CONFIG } from '../data/portfolio';
+import { SITE_CONFIG, withBase } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
 
 const THEME_STORAGE_KEY = 'portfolio-theme';
@@ -362,7 +362,7 @@ function initCvModal(): void {
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
-      window.open(SITE_CONFIG.cvPath, '_blank', 'noopener,noreferrer');
+      window.open(withBase(SITE_CONFIG.cvPath), '_blank', 'noopener,noreferrer');
     }
   });
 

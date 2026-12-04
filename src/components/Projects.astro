@@ -1,5 +1,5 @@
 ---
-import { PERSONAL_PROJECTS, UI_COPY } from '../data/portfolio';
+import { PERSONAL_PROJECTS, UI_COPY, withBase } from '../data/portfolio';
 ---
 
 <section id="proyectos" class="section">
@@ -34,7 +34,7 @@ import { PERSONAL_PROJECTS, UI_COPY } from '../data/portfolio';
           <div class="project-visual">
             {project.previewKind === 'image' && project.image ? (
               <img
-                src={project.image}
+                src={withBase(project.image)}
                 alt={project.imageAlt.es}
                 data-i18n-alt={`project.${project.id}.alt`}
                 loading="lazy"

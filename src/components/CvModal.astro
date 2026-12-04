@@ -1,5 +1,5 @@
 ---
-import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+import { SITE_CONFIG, UI_COPY, withBase } from '../data/portfolio';
 ---
 
 <dialog id="cv-modal" class="cv-dialog" aria-labelledby="cv-modal-title">
@@ -12,7 +12,7 @@ import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
         <p class="cv-dialog-note" data-i18n="cvModal.note">{UI_COPY.cvModal.note.es}</p>
       </div>
       <div class="cv-dialog-actions">
-        <a href={SITE_CONFIG.cvPath} download class="btn btn-primary">
+        <a href={withBase(SITE_CONFIG.cvPath)} download class="btn btn-primary">
           <span data-i18n="cvModal.download">{UI_COPY.cvModal.download.es}</span>
         </a>
         <button
@@ -29,7 +29,7 @@ import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
     <div class="cv-frame-wrap">
       <iframe
         title="Currículum Vitae de Jorge Cabrera Rodríguez"
-        data-src={SITE_CONFIG.cvPath}
+        data-src={withBase(SITE_CONFIG.cvPath)}
         id="cv-iframe"
         class="cv-iframe"
       ></iframe>

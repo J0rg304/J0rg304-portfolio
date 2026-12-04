@@ -67,6 +67,14 @@ export interface EducationItem {
   level: LocalizedText;
 }
 
+export function withBase(assetPath: string): string {
+  const env = (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env;
+  const rawBase = env?.BASE_URL ?? '/';
+  const cleanBase = rawBase === '/' ? '' : rawBase.replace(/\/$/, '');
+  const cleanPath = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  return `${cleanBase}${cleanPath}` || '/';
+}
+
 export const SITE_CONFIG = {
   name: 'Jorge Cabrera Rodríguez',
   shortName: 'Jorge Cabrera',
@@ -132,7 +140,7 @@ export const UI_COPY = {
     quickFacts: [
       {
         label: { es: 'Experiencia actual', en: 'Current experience' },
-        value: { es: '~13 meses en Minsait · BBVA', en: '~13 months at Minsait · BBVA' },
+        value: { es: '1 año y 2 meses en Minsait · BBVA', en: '1 year, 2 months at Minsait · BBVA' },
       },
       {
         label: { es: 'Foco técnico', en: 'Core stack' },
@@ -154,7 +162,7 @@ export const UI_COPY = {
     companyTitle: 'Minsait (Grupo Indra)',
     clientBadge: { es: 'Cliente: BBVA', en: 'Client: BBVA' },
     sectorBadge: { es: 'Sector: Banca y Tecnología', en: 'Sector: Banking & Technology' },
-    totalDuration: { es: '~13 meses · En activo', en: '~13 months · Active' },
+    totalDuration: { es: '1 año y 2 meses · En activo', en: '1 year, 2 months · Active' },
     roleTitle: 'Frontend Developer',
     currentTag: { es: 'Proyecto actual', en: 'Current project' },
     filterAll: { es: 'Todos (3)', en: 'All (3)' },

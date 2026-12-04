@@ -1,5 +1,5 @@
 ---
-import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+import { SITE_CONFIG, UI_COPY, withBase } from '../data/portfolio';
 ---
 
 <section id="inicio" class="section section-hero">
@@ -25,7 +25,7 @@ import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
           </svg>
         </a>
 
-        <a href={SITE_CONFIG.cvPath} download class="btn btn-secondary">
+        <a href={withBase(SITE_CONFIG.cvPath)} download class="btn btn-secondary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -91,7 +91,7 @@ import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
     <aside class="hero-card" aria-label="Resumen profesional">
       <div class="avatar-frame">
         <img
-          src="/George.png"
+          src={withBase('/George.png')}
           alt="Retrato profesional de Jorge Cabrera Rodríguez"
           width="280"
           height="280"
