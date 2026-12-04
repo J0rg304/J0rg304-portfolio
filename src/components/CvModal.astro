@@ -1,0 +1,101 @@
+---
+import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+---
+
+<dialog id="cv-modal" class="cv-dialog" aria-labelledby="cv-modal-title">
+  <div class="cv-dialog-box">
+    <header class="cv-dialog-head">
+      <div>
+        <h2 id="cv-modal-title" class="cv-dialog-title" data-i18n="cvModal.title">
+          {UI_COPY.cvModal.title.es}
+        </h2>
+        <p class="cv-dialog-note" data-i18n="cvModal.note">{UI_COPY.cvModal.note.es}</p>
+      </div>
+      <div class="cv-dialog-actions">
+        <a href={SITE_CONFIG.cvPath} download class="btn btn-primary">
+          <span data-i18n="cvModal.download">{UI_COPY.cvModal.download.es}</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          id="close-cv-modal"
+          aria-label={UI_COPY.cvModal.close.es}
+          data-i18n-aria="cvModal.close"
+        >
+          ✕
+        </button>
+      </div>
+    </header>
+    <div class="cv-frame-wrap">
+      <iframe
+        title="Currículum Vitae de Jorge Cabrera Rodríguez"
+        data-src={SITE_CONFIG.cvPath}
+        id="cv-iframe"
+        class="cv-iframe"
+      ></iframe>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .cv-dialog {
+    width: min(920px, 94vw);
+    height: min(86vh, 820px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+  }
+
+  .cv-dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .cv-dialog-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cv-dialog-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cv-dialog-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .cv-dialog-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .cv-dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cv-frame-wrap {
+    flex: 1;
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .cv-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,554 @@
+---
+import { MINSAIT_PROJECTS, PRIOR_EXPERIENCE, UI_COPY } from '../data/portfolio';
+---
+
+<section id="experiencia" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="exp.eyebrow">{UI_COPY.experience.eyebrow.es}</span>
+      <h2 class="section-title" data-i18n="exp.title">{UI_COPY.experience.title.es}</h2>
+      <p class="section-subtitle" data-i18n="exp.subtitle">{UI_COPY.experience.subtitle.es}</p>
+    </div>
+
+    <article class="company-shell reveal" aria-label="Experiencia en Minsait para BBVA">
+      <header class="company-header">
+        <div class="company-identity">
+          <div class="company-mark" aria-hidden="true">M</div>
+          <div>
+            <div class="company-title-row">
+              <h3 class="company-name">{UI_COPY.experience.companyTitle}</h3>
+              <span class="tag tag-accent">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="exp.totalDuration">{UI_COPY.experience.totalDuration.es}</span>
+              </span>
+            </div>
+            <p class="company-role">{UI_COPY.experience.roleTitle}</p>
+          </div>
+        </div>
+
+        <div class="company-badges">
+          <span class="tag tag-info" data-i18n="exp.clientBadge">{UI_COPY.experience.clientBadge.es}</span>
+          <span class="tag" data-i18n="exp.sectorBadge">{UI_COPY.experience.sectorBadge.es}</span>
+        </div>
+      </header>
+
+      <div class="timeline-controls" role="tablist" aria-label="Filtrar proyectos en Minsait BBVA">
+        <button type="button" class="timeline-tab is-active" data-exp-filter="all" aria-selected="true">
+          <span data-i18n="exp.filterAll">{UI_COPY.experience.filterAll.es}</span>
+        </button>
+        {MINSAIT_PROJECTS.map((project, index) => (
+          <button
+            type="button"
+            class="timeline-tab"
+            data-exp-filter={project.id}
+            aria-selected="false"
+          >
+            <span class="tab-index">0{index + 1}</span>
+            <span data-i18n={`exp.${project.id}.title`}>{project.title.es}</span>
+          </button>
+        ))}
+      </div>
+
+      <ol class="timeline" aria-label="Línea temporal de proyectos en BBVA">
+        {MINSAIT_PROJECTS.map((project, index) => (
+          <li
+            class={`timeline-item ${project.isCurrent ? 'is-current' : ''}`}
+            data-exp-item={project.id}
+          >
+            <div class="timeline-rail" aria-hidden="true">
+              <span class={`timeline-node ${project.isCurrent ? 'node-current' : ''}`}>
+                {project.isCurrent && <span class="node-ring"></span>}
+              </span>
+              {index < MINSAIT_PROJECTS.length - 1 && <span class="timeline-line"></span>}
+            </div>
+
+            <div class="timeline-card">
+              <div class="project-top">
+                <div>
+                  <div class="project-badges">
+                    {project.isCurrent ? (
+                      <span class="current-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span data-i18n="exp.currentTag">{UI_COPY.experience.currentTag.es}</span>
+                      </span>
+                    ) : (
+                      <span class="stage-label" data-i18n={`exp.${project.id}.period`}>
+                        {project.period.es}
+                      </span>
+                    )}
+                    <span class="duration-pill" data-i18n={`exp.${project.id}.duration`}>
+                      {project.duration.es}
+                    </span>
+                  </div>
+                  <h4 class="project-title" data-i18n={`exp.${project.id}.title`}>
+                    {project.title.es}
+                  </h4>
+                </div>
+              </div>
+
+              <p class="project-summary" data-i18n={`exp.${project.id}.summary`}>
+                {project.summary.es}
+              </p>
+
+              <ul class="project-highlights">
+                {project.highlights.es.map((item, idx) => (
+                  <li data-i18n={`exp.${project.id}.highlight.${idx}`}>{item}</li>
+                ))}
+              </ul>
+
+              <div class="project-tech" aria-label="Tecnologías utilizadas">
+                {project.technologies.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </article>
+
+    <div class="prior-wrapper reveal">
+      <button
+        type="button"
+        class="btn btn-ghost prior-toggle"
+        id="prior-exp-toggle"
+        aria-expanded="false"
+        aria-controls="prior-exp-panel"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chevron-icon">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        <span data-i18n="exp.priorToggleShow" id="prior-toggle-text">
+          {UI_COPY.experience.priorToggleShow.es}
+        </span>
+      </button>
+
+      <div id="prior-exp-panel" class="prior-panel" hidden>
+        <p class="prior-heading" data-i18n="exp.priorLabel">{UI_COPY.experience.priorLabel.es}</p>
+        <div class="prior-grid">
+          {PRIOR_EXPERIENCE.map((item) => (
+            <article class="prior-card">
+              <div class="prior-card-head">
+                <div>
+                  <h3 class="prior-company">{item.company}</h3>
+                  <p class="prior-role" data-i18n={`prior.${item.id}.role`}>{item.role.es}</p>
+                </div>
+                <div class="prior-meta">
+                  <span class="tag" data-i18n={`prior.${item.id}.type`}>{item.type.es}</span>
+                  <span class="prior-period" data-i18n={`prior.${item.id}.period`}>{item.period.es}</span>
+                </div>
+              </div>
+              <p class="prior-summary" data-i18n={`prior.${item.id}.summary`}>{item.summary.es}</p>
+              <ul class="project-highlights">
+                {item.highlights.es.map((bullet, idx) => (
+                  <li data-i18n={`prior.${item.id}.highlight.${idx}`}>{bullet}</li>
+                ))}
+              </ul>
+              <div class="project-tech">
+                {item.technologies.map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .company-shell {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .company-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.5rem;
+  }
+
+  .company-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .company-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.2rem;
+    background-color: var(--accent-primary-soft);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-primary-text);
+    flex-shrink: 0;
+  }
+
+  .company-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .company-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .company-role {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+  }
+
+  .company-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    display: inline-block;
+  }
+
+  .timeline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .timeline-tab:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .timeline-tab.is-active {
+    background-color: var(--accent-primary-soft);
+    border-color: var(--border-accent);
+    color: var(--accent-primary-text);
+  }
+
+  .tab-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+
+  .timeline {
+    display: grid;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .timeline-item[hidden] {
+    display: none;
+  }
+
+  .timeline-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.35rem;
+  }
+
+  .timeline-node {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--bg-surface-elevated);
+    border: 2px solid var(--border-strong);
+    flex-shrink: 0;
+  }
+
+  .timeline-node.node-current {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
+
+  .node-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-primary);
+    opacity: 0.35;
+    animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.55;
+    }
+    70% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  .timeline-line {
+    width: 2px;
+    flex: 1;
+    margin-block: 0.4rem;
+    background: linear-gradient(to bottom, var(--border-strong), var(--border-subtle));
+  }
+
+  .timeline-card {
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.35rem;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .timeline-item:last-child .timeline-card {
+    margin-bottom: 0;
+  }
+
+  .timeline-item.is-current .timeline-card {
+    border-color: var(--border-accent);
+  }
+
+  .timeline-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .current-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-full);
+    background-color: var(--accent-primary-soft);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-primary-text);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .stage-label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .duration-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-secondary);
+    font-weight: 600;
+  }
+
+  .project-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-summary {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .project-highlights {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .project-highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .project-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--accent-primary);
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .prior-wrapper {
+    margin-top: 1.5rem;
+  }
+
+  .prior-toggle .chevron-icon {
+    transition: transform var(--transition-fast);
+  }
+
+  .prior-toggle[aria-expanded='true'] .chevron-icon {
+    transform: rotate(180deg);
+  }
+
+  .prior-panel {
+    margin-top: 1.25rem;
+  }
+
+  .prior-panel[hidden] {
+    display: none;
+  }
+
+  .prior-heading {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+
+  .prior-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .prior-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+  }
+
+  .prior-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .prior-company {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .prior-role {
+    font-size: 0.88rem;
+    color: var(--accent-primary-text);
+    font-weight: 600;
+    margin-top: 0.15rem;
+  }
+
+  .prior-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+
+  .prior-period {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .prior-summary {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .company-shell {
+      padding: 1.25rem;
+    }
+
+    .timeline-item {
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+
+    .timeline-card {
+      padding: 1.15rem;
+    }
+
+    .prior-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .prior-card-head {
+      flex-direction: column;
+    }
+
+    .prior-meta {
+      align-items: flex-start;
+    }
+  }
+</style>

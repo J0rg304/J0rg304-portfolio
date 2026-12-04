@@ -1,0 +1,59 @@
+---
+import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand">{SITE_CONFIG.name} · {currentYear}</p>
+      <p class="footer-note" data-i18n="footer.builtWith">{UI_COPY.footer.builtWith.es}</p>
+    </div>
+    <div class="footer-links">
+      <a href={SITE_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={`mailto:${SITE_CONFIG.email}`}>Email</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 2.25rem;
+    background-color: var(--bg-surface-subtle);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+  }
+
+  .footer-note {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-primary-text);
+  }
+</style>

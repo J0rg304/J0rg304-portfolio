@@ -4,6 +4,9 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/portfolio.test.ts",
+    "test:build": "node --test tests/build.test.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

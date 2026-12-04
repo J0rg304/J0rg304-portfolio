@@ -1,0 +1,85 @@
+---
+import { EDUCATION_ITEMS, UI_COPY } from '../data/portfolio';
+---
+
+<section id="formacion" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="education.eyebrow">{UI_COPY.education.eyebrow.es}</span>
+      <h2 class="section-title" data-i18n="education.title">{UI_COPY.education.title.es}</h2>
+      <p class="section-subtitle" data-i18n="education.subtitle">{UI_COPY.education.subtitle.es}</p>
+    </div>
+
+    <ol class="education-grid">
+      {EDUCATION_ITEMS.map((item) => (
+        <li class="edu-card reveal">
+          <div class="edu-top">
+            <span class="tag tag-info" data-i18n={`edu.${item.id}.level`}>{item.level.es}</span>
+            <span class="edu-period">{item.period}</span>
+          </div>
+          <h3 class="edu-degree" data-i18n={`edu.${item.id}.degree`}>{item.degree.es}</h3>
+          <p class="edu-institution">{item.institution}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .education-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .edu-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.45rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    transition: border-color var(--transition-fast);
+  }
+
+  .edu-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .edu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-primary-text);
+  }
+
+  .edu-degree {
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  .edu-institution {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .education-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

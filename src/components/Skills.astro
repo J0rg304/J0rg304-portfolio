@@ -1,0 +1,205 @@
+---
+import { SKILL_CATEGORIES, UI_COPY } from '../data/portfolio';
+---
+
+<section id="habilidades" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="skills.eyebrow">{UI_COPY.skills.eyebrow.es}</span>
+      <h2 class="section-title" data-i18n="skills.title">{UI_COPY.skills.title.es}</h2>
+      <p class="section-subtitle" data-i18n="skills.subtitle">{UI_COPY.skills.subtitle.es}</p>
+    </div>
+
+    <div class="skills-toolbar reveal">
+      <div class="filter-bar" role="group" aria-label="Filtrar habilidades por contexto de uso">
+        {UI_COPY.skills.filters.map((filter, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-skill-filter={filter.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            data-i18n={`skills.filter.${filter.id}`}
+          >
+            {filter.label.es}
+          </button>
+        ))}
+      </div>
+
+      <div class="skills-legend" aria-label="Leyenda de origen de habilidades">
+        <span class="legend-item">
+          <span class="legend-dot dot-pro" aria-hidden="true"></span>
+          <span data-i18n="skills.legendPro">{UI_COPY.skills.legendPro.es}</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot dot-learning" aria-hidden="true"></span>
+          <span data-i18n="skills.legendLearning">{UI_COPY.skills.legendLearning.es}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      {SKILL_CATEGORIES.map((category) => (
+        <article class="skill-card reveal" data-skill-category>
+          <h3 class="skill-cat-title" data-i18n={`skillCat.${category.id}.title`}>
+            {category.title.es}
+          </h3>
+          <ul class="skill-list">
+            {category.skills.map((skill) => (
+              <li
+                class={`skill-pill ${skill.origin === 'professional' ? 'is-pro' : 'is-learning'}`}
+                data-skill-item
+                data-skill-origin={skill.origin}
+              >
+                <span class={`legend-dot ${skill.origin === 'professional' ? 'dot-pro' : 'dot-learning'}`} aria-hidden="true"></span>
+                <span>{skill.name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .filter-btn.is-active {
+    background-color: var(--accent-primary-soft);
+    border-color: var(--border-accent);
+    color: var(--accent-primary-text);
+  }
+
+  .skills-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-pro {
+    background-color: var(--accent-primary);
+  }
+
+  .dot-learning {
+    background-color: var(--accent-secondary);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast);
+  }
+
+  .skill-card[hidden] {
+    display: none;
+  }
+
+  .skill-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .skill-cat-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.95rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-secondary);
+  }
+
+  .skill-pill.is-pro {
+    border-color: var(--border-accent);
+  }
+
+  .skill-pill[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

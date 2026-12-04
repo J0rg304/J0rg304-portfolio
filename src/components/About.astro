@@ -1,0 +1,112 @@
+---
+import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+---
+
+<section id="sobre-mi" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="about.eyebrow">{UI_COPY.about.eyebrow.es}</span>
+      <h2 class="section-title" data-i18n="about.title">{UI_COPY.about.title.es}</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        {UI_COPY.about.paragraphs.es.map((paragraph, idx) => (
+          <p class="about-paragraph" data-i18n={`about.p.${idx}`}>{paragraph}</p>
+        ))}
+
+        <div class="about-meta-strip">
+          <span class="tag tag-accent" data-i18n="hero.languages">{SITE_CONFIG.languages.es}</span>
+          <span class="tag" data-i18n="hero.location">{SITE_CONFIG.location.es}</span>
+        </div>
+      </div>
+
+      <div class="about-pillars reveal">
+        {UI_COPY.about.pillars.map((pillar, idx) => (
+          <article class="pillar-card">
+            <span class="pillar-index" aria-hidden="true">0{idx + 1}</span>
+            <h3 class="pillar-title" data-i18n={`about.pillar.${idx}.title`}>
+              {pillar.title.es}
+            </h3>
+            <p class="pillar-desc" data-i18n={`about.pillar.${idx}.desc`}>
+              {pillar.desc.es}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .about-paragraph {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  .about-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.6rem;
+  }
+
+  .about-pillars {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .pillar-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.35rem;
+    transition: border-color var(--transition-fast);
+  }
+
+  .pillar-card:hover {
+    border-color: var(--border-accent);
+  }
+
+  .pillar-index {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-primary-text);
+    margin-bottom: 0.35rem;
+  }
+
+  .pillar-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .pillar-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

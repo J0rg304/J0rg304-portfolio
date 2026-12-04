@@ -1,0 +1,237 @@
+---
+import { SITE_CONFIG, UI_COPY } from '../data/portfolio';
+
+const navLinks = [
+  { href: '#experiencia', key: 'nav.experience', label: UI_COPY.nav.experience.es },
+  { href: '#sobre-mi', key: 'nav.about', label: UI_COPY.nav.about.es },
+  { href: '#proyectos', key: 'nav.projects', label: UI_COPY.nav.projects.es },
+  { href: '#habilidades', key: 'nav.skills', label: UI_COPY.nav.skills.es },
+  { href: '#formacion', key: 'nav.education', label: UI_COPY.nav.education.es },
+  { href: '#contacto', key: 'nav.contact', label: UI_COPY.nav.contact.es },
+];
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#inicio" class="brand" aria-label={SITE_CONFIG.name}>
+      <span class="brand-mark" aria-hidden="true">{SITE_CONFIG.monogram}</span>
+      <span class="brand-name">{SITE_CONFIG.shortName}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      {navLinks.map((item) => (
+        <a href={item.href} class="nav-link" data-nav-link data-i18n={item.key}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="icon-pill"
+        id="lang-toggle"
+        aria-label={UI_COPY.nav.toggleLang.es}
+        data-i18n-aria="nav.toggleLang"
+      >
+        <span class="lang-label" id="lang-label">EN</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill"
+        id="theme-toggle"
+        aria-label={UI_COPY.nav.toggleTheme.es}
+        data-i18n-aria="nav.toggleTheme"
+      >
+        <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill nav-menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={UI_COPY.nav.openMenu.es}
+        data-i18n-aria="nav.openMenu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="7" y2="7"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="17" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="nav-mobile container" aria-label="Navegación móvil" hidden>
+    {navLinks.map((item) => (
+      <a href={item.href} class="nav-mobile-link" data-nav-link data-i18n={item.key}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-inner {
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--accent-primary-soft);
+    border: 1px solid var(--border-accent);
+    color: var(--accent-primary-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .nav-link.active {
+    color: var(--accent-primary-text);
+    background-color: var(--accent-primary-soft);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .icon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-width: 36px;
+    padding-inline: 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .icon-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+
+  :global(html[data-theme='light']) .theme-icon-sun {
+    display: none;
+  }
+
+  :global(html[data-theme='light']) .theme-icon-moon {
+    display: block;
+  }
+
+  .nav-menu-btn {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.75rem;
+  }
+
+  .nav-mobile[hidden] {
+    display: none;
+  }
+
+  .nav-mobile-link {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .nav-mobile-link.active,
+  .nav-mobile-link:hover {
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary-text);
+  }
+
+  @media (max-width: 900px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .nav-menu-btn {
+      display: inline-flex;
+    }
+  }
+</style>
